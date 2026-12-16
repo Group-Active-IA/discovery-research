@@ -1,7 +1,7 @@
 # State contract — sección `discovery`
 
 `discovery-research` es dueña ÚNICA de la sección `discovery` dentro de
-`.jr-orchestrator-state.json`. No toca `version`, `step`, `owner`, ni ninguna
+`.active-orchestrator-state.json`. No toca `version`, `step`, `owner`, ni ninguna
 otra sección (`kb`, `roadmap`, `skills`, `agents`, `registry`) — esas las
 escriben sus respectivos dueños.
 
@@ -29,8 +29,8 @@ escriben sus respectivos dueños.
 }
 ```
 
-Si el usuario decidió NO hacer Discovery (decisión de `jr-orchestrator`, antes
-de que esta skill se invoque), `jr-orchestrator` es quien deja constancia con
+Si el usuario decidió NO hacer Discovery (decisión de `active-orchestrator`, antes
+de que esta skill se invoque), `active-orchestrator` es quien deja constancia con
 `"discovery": { "skipped": true }` — esta skill nunca escribe ese shape, solo
 el shape completo de arriba, porque si `discovery-research` corrió es porque
 sí se decidió hacer Discovery.
@@ -38,7 +38,7 @@ sí se decidió hacer Discovery.
 ## Campos libres
 
 Igual que pasa hoy con `registry.skills_count` o `agents.reglas_applied` (que
-no están en el ejemplo mínimo de `jr-orchestrator` pero sí aparecen en
+no están en el ejemplo mínimo de `active-orchestrator` pero sí aparecen en
 proyectos reales), esta sección puede crecer con campos adicionales si la
 corrida lo amerita (ej. `sources_fetched_at`, notas libres) — el shape de
 arriba es el mínimo garantizado, no un techo.
