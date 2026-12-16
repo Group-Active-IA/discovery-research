@@ -1,7 +1,7 @@
 ---
 name: discovery-research
 description: >-
-  Corre la fase de Discovery/Investigacion antes de armar la Knowledge Base de un proyecto: investiga competidores via web-scraper si hay URLs, y guia una Q&A sobre el checklist completo (problema, usuarios, casos de uso, competidores, funcionalidades necesarias y opcionales, reglas de negocio, integraciones, restricciones, riesgos, preguntas abiertas). Usala cuando jr-orchestrator despache la fase discovery del flujo de fundacion, o cuando el usuario quiera investigar el mercado/pensar que construir antes de tener claridad. NO la uses para construir la Knowledge Base en si (eso es kb-creator, que consume el resultado de esta skill) ni para scrapear una URL suelta sin el resto del checklist (eso es web-scraper directamente).
+  Corre la fase de Discovery/Investigacion antes de armar la Knowledge Base de un proyecto: investiga competidores via web-scraper si hay URLs, y guia una Q&A sobre el checklist completo (problema, usuarios, casos de uso, competidores, funcionalidades necesarias y opcionales, reglas de negocio, integraciones, restricciones, riesgos, preguntas abiertas). Usala cuando active-orchestrator despache la fase discovery del flujo de fundacion, o cuando el usuario quiera investigar el mercado/pensar que construir antes de tener claridad. NO la uses para construir la Knowledge Base en si (eso es kb-creator, que consume el resultado de esta skill) ni para scrapear una URL suelta sin el resto del checklist (eso es web-scraper directamente).
 license: Apache-2.0
 ---
 
@@ -14,7 +14,7 @@ skill existe precisamente porque hoy el flujo salta directo a documentar sin
 haber hecho esa tarea.
 
 > **Nota de responsabilidad**: la decisión de "¿hacemos Discovery o no?" es de
-> `jr-orchestrator`, no de esta skill. Cuando `discovery-research` arranca, asumí
+> `active-orchestrator`, no de esta skill. Cuando `discovery-research` arranca, asumí
 > que esa decisión ya se tomó — tu trabajo es correr la fase, no decidir si
 > corresponde.
 
@@ -22,8 +22,8 @@ haber hecho esa tarea.
 
 El usuario tiene una idea de proyecto pero todavía no puede responder con
 precisión quién lo va a usar, qué problema resuelve exactamente, o cómo se
-compara con lo que ya existe. También aplica cuando `jr-orchestrator` despacha
-la fase `discovery` (antes de `kb`) en `/jr-orchestrator:init`. El resultado de
+compara con lo que ya existe. También aplica cuando `active-orchestrator` despacha
+la fase `discovery` (antes de `kb`) en `/active-orchestrator init`. El resultado de
 esta skill (`discovery/discovery.md` + `state.discovery`) es el INSUMO de
 `kb-creator`, no un reemplazo — `kb-creator` sigue siendo quien arma la
 Knowledge Base final, ahora con menos preguntas repetidas.
@@ -75,7 +75,41 @@ sentada, preguntate "¿esto es un hecho verificado o un supuesto sin probar?" �
 los supuestos sin probar son las entradas naturales de "riesgos" y "preguntas
 abiertas". No hace falta nombrar el framework, solo aplicar la lógica.
 
+### Cómo conducir las rondas
+
+- **Sin tope de rondas.** 3-5 preguntas por ronda (o el máximo del selector), pero
+  tantas rondas como hagan falta. Si el usuario pide decidirlo todo, incluí el
+  "cómo" (stack, despliegue, seguridad, orden de entrega), no sólo el "qué".
+- **Las respuestas abren ramas.** Cada dato nuevo (un repo, un documento, una
+  restricción) se investiga antes de la ronda siguiente y puede generar preguntas
+  que no estaban previstas.
+- **Preseleccioná lo verificado.** La verificación final es del usuario:
+  comprobá lo que puedas sin frenar las rondas. Si una recomendación depende de
+  condiciones, límites o compatibilidad de un tercero, marcala como
+  **verificada** (con la fuente) o **sin verificar**.
+- **Si el usuario duda, compará** las opciones con ventajas y contras y volvé a
+  preguntar.
+- **Preguntas diferidas:** se vuelven a hacer tal cual cuando el usuario retoma.
+- **Si el selector falla** (se corta o no llega respuesta), pasá las preguntas
+  como texto numerado.
+- **Guardá después de cada ronda** en `discovery/borrador.md`, con la cabecera
+  `BORRADOR`: decisiones, preguntas pendientes y temas sin cubrir. El borrador no
+  reemplaza al gate: `discovery.md` y el estado final se escriben recién tras la
+  confirmación. Al retomar, leé el borrador primero.
+- **Separá** lo que decidió el usuario de lo que propusiste vos.
+
 ## Fase 3 — Gate final
+
+### Contraste obligatorio antes del resumen
+
+Releé **todos** los mensajes del usuario de la conversación (incluidos el primer
+pedido, los documentos que compartió y las aclaraciones dichas al responder), no
+sólo las respuestas a tus preguntas. Armá una tabla `pedido → dónde quedó →
+estado (registrado | pendiente | descartado)`. Nada puede quedar sin fila. Mostrá
+los pendientes y los descartados junto con el resumen. Si la conversación fue
+compactada, usá el registro de la sesión si está disponible; si no, avisá que el
+contraste es parcial.
+
 
 Antes de escribir ningún archivo, mostrale al usuario un resumen de los 11
 puntos tal como quedaron entendidos, y esperá su confirmación explícita (mismo
@@ -85,9 +119,13 @@ que el usuario diga que está bien.
 
 ## Fase 4 — Escribir discovery.md + state.discovery
 
+La estructura es flexible: agregá las secciones o los archivos que el proyecto
+necesite (registro numerado de decisiones, registro literal de preguntas y
+respuestas, trazabilidad). No recortes información para que entre en el ejemplo.
+
 Escribí `discovery/discovery.md` en prosa legible (no un JSON crudo) siguiendo
 la estructura de `assets/example-discovery.md`. Después actualizá (o creá) la
-sección `discovery` de `.jr-orchestrator-state.json` con el schema exacto
+sección `discovery` de `.active-orchestrator-state.json` con el schema exacto
 documentado en `references/state-contract.md` — escribís SOLO esa sección; el
 resto del archivo (`version`, `step`, `owner`, y las secciones de otras fases)
 no son tu responsabilidad.

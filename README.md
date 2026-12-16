@@ -22,7 +22,7 @@ restricciones, riesgos, preguntas abiertas):
 3. **Gate final** — resume todo y espera confirmación explícita antes de
    escribir nada.
 4. **Escribir** — genera `discovery/discovery.md` y la sección `discovery` del
-   state compartido con `jr-orchestrator`.
+   state compartido con `active-orchestrator`.
 
 ---
 
@@ -32,7 +32,7 @@ restricciones, riesgos, preguntas abiertas):
 npx skills add https://github.com/Group-Active-IA/discovery-research
 ```
 
-La skill queda disponible para tu agente y se carga sola cuando `jr-orchestrator`
+La skill queda disponible para tu agente y se carga sola cuando `active-orchestrator`
 despacha la fase `discovery` del flujo de fundación, o cuando le decís algo como
 "quiero investigar el mercado antes de definir qué construir".
 
@@ -82,7 +82,7 @@ discovery-research/
   3+ competidores scrapeados, armar la tabla comparativa a mano es trabajo
   determinístico que se repite en cada corrida; el script lo hace una vez.
 - **`state-contract.md` separado** — documenta el schema exacto que
-  `jr-orchestrator` y `kb-creator` esperan encontrar en `state.discovery`, para
+  `active-orchestrator` y `kb-creator` esperan encontrar en `state.discovery`, para
   que un cambio de contrato quede en un solo lugar versionable.
 
 ---
